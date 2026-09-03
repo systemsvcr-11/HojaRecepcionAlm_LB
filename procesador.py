@@ -16,19 +16,19 @@ from reportlab.platypus import Paragraph, SimpleDocTemplate, Table, TableStyle
 
 MAPEO_AREAS = {
     "La Benita": {
-        "COCINA BENITA": "COCINA",
+        #"COCINA BENITA": "COCINA",
         "Cocina La Benita": "COCINA",
         "Coordinador La Benita": "ATENCION",
-        "Gisela Benitez": "ATENCION",
-        "Ariana Maquera": "BARRA",
+        #"Gisela Benitez": "ATENCION",
+        #"Ariana Maquera": "BARRA",
         "Barra La Benita": "BARRA",
-        "Angie Apaza": "CAJA",
+        #"Angie Apaza": "CAJA",
         "Caja La Benita": "CAJA",
     },
     "La Guardiana": {
-        "COCINA GUARDIANA": "COCINA",
-        "Maritza Alcasihuincha": "BARRA",
-        "Maria Villalobos": "CAJA",
+        #"COCINA GUARDIANA": "COCINA",
+        #"Maritza Alcasihuincha": "BARRA",
+        #"Maria Villalobos": "CAJA",
         "Coordinador Guardiana": "ATENCION",
         
         "Cocina La Guardiana": "COCINA",
@@ -36,9 +36,9 @@ MAPEO_AREAS = {
         "Caja La Guardiana": "CAJA",
     },
     "Centro de Producción": {
-        "PRODUCCION": "PRODUCCION",
+        #"PRODUCCION": "PRODUCCION",
         "Produccion": "PRODUCCION",
-        "ALMACEN": "ALMACEN",
+        #"ALMACEN": "ALMACEN",
         "Jorge Vigo": "ALMACEN",
     },
 }
