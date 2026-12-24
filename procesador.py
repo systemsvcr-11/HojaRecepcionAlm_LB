@@ -132,22 +132,25 @@ def procesar_archivos_excel(archivos_subidos, local_seleccionado):
 
     if "Cantidad" in df.columns:
         df = df[df["Cantidad"] != 0.0]
-
+        
     if "Producto" in df.columns and "Observaciones" in df.columns:
 
-    # Evitar errores de asignación de texto en columnas numéricas
-    df["Observaciones"] = df["Observaciones"].astype("object")
+        # Evitar errores de tipo de dato en Pandas
+        df["Observaciones"] = df["Observaciones"].astype("object")
 
-    df.loc[df["Producto"] == df["Observaciones"], "Observaciones"] = ""
+        df.loc[
+            df["Producto"] == df["Observaciones"],
+            "Observaciones"
+        ] = ""
 
-    df["Observaciones"] = df.apply(
-        lambda row: ""
-        if pd.isna(row["Observaciones"]) or pd.isna(row["Producto"])
-        else str(row["Observaciones"])
-        .replace(str(row["Producto"]), "")
-        .replace("\n", " "),
-        axis=1,
-    )
+        df["Observaciones"] = df.apply(
+            lambda row: ""
+            if pd.isna(row["Observaciones"]) or pd.isna(row["Producto"])
+            else str(row["Observaciones"])
+            .replace(str(row["Producto"]), "")
+            .replace("\n", " "),
+            axis=1,
+        )
 
     # =========================================================
     # MERGE 1: BD GENERAL
