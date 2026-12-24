@@ -70,7 +70,7 @@ def procesar_archivos_excel(archivos_subidos, local_seleccionado):
         #"Líneas de la orden/Cantidad",
         "Líneas de la orden/Cantidad a facturar",
         "Líneas de la orden/Unidad",
-        "Líneas de la orden/Descripción",
+        #"Líneas de la orden/Descripción",
         "Líneas de la orden/Producto/ID",
     ]
 
@@ -160,7 +160,11 @@ def procesar_archivos_excel(archivos_subidos, local_seleccionado):
         df_bd = df_bd.rename(columns={"ITEM NAME ODOO": "Producto"})
 
         df = df.merge(df_bd, on="Producto", how="left")
-        df["Producto"] = df["Producto"].astype(str) + df["Observaciones"].astype(str)
+        #df["Producto"] = df["Producto"].astype(str) + df["Observaciones"].astype(str)
+        df["Producto"] = (
+            df["Producto"].fillna("").astype(str).str.strip()
+            + df["Observaciones"].fillna("").astype(str).str.strip()
+        )
 
         cols_m1 = [
             "RQ",
