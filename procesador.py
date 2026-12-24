@@ -64,7 +64,7 @@ def procesar_archivos_excel(archivos_subidos, local_seleccionado):
         "ID",
         "Referencia de la orden",
         "Cliente",
-        "Comprador",
+        "Empresa",
         "Fecha esperada",
         "Líneas de la orden/Producto",
         #"Líneas de la orden/Cantidad",
@@ -79,9 +79,9 @@ def procesar_archivos_excel(archivos_subidos, local_seleccionado):
 
     mapeo_actual = MAPEO_AREAS.get(local_seleccionado, {})
 
-    if "Comprador" in df.columns:
-        df["AREA"] = df["Comprador"].map(mapeo_actual).fillna(df["Comprador"])
-        df = df.rename(columns={"Comprador": "Local"})
+    if "Empresa" in df.columns:
+        df["AREA"] = df["Empresa"].map(mapeo_actual).fillna(df["Empresa"])
+        df = df.rename(columns={"Empresa": "Local"})
 
     df["RQ"] = (
         df["Referencia de la orden"]
@@ -98,7 +98,8 @@ def procesar_archivos_excel(archivos_subidos, local_seleccionado):
         columns={
             "Líneas de la orden/Producto": "Producto",
             "Líneas de la orden/Unidad": "Unidad",
-            "Líneas de la orden/Cantidad": "Cantidad",
+            #"Líneas de la orden/Cantidad": "Cantidad",
+            "Líneas de la orden/Cantidad a facturar": "Cantidad",
             "Líneas de la orden/Descripción": "Observaciones",
         }
     )
